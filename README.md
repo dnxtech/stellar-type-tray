@@ -1,6 +1,6 @@
-**[▶ Watch the demo (2:07, narrated)](docs/demo.mp4)**
+**[▶ Download the demo video (2:07, narrated, MP4)](docs/demo.mp4?raw=true)**
 
-[![Screenshot from the demo video](docs/demo.jpg)](docs/demo.mp4)
+[![Screenshot from the demo video](docs/demo.jpg)](docs/demo.mp4?raw=true)
 
 # Type Tray
 
