@@ -1,0 +1,26 @@
+{
+  "network": "testnet",
+  "deployer": "GAYTIBSVVQY26W4AR572ALEUFD4GFVC7PLYPVNWP7IYBOFO7SATCVPMD",
+  "teaching": {
+    "contractId": "CA45HIR55VT3UCUA6GFFZWGUE75B2OX4VRS5HOVHFNOHSTUCVTLRZIHO",
+    "wasmHash": "df770300761f255b7002a3fd0aeda9452a66a79192bd243a33a61c6323da0d80",
+    "uploadTx": "29affd2e7e44eca9605915e4e3e1457816d0421c50275a8aafcbed440c96329f",
+    "createTx": "3473f40ba4fe2846c7d2783f0d01d2c31151672745be9bfefe7f487de15bc317",
+    "createLedger": 6405820,
+    "createdAt": "2026-12-23T19:05:58.000Z",
+    "extendTtlTx": "341cec87260183c7d3b4970d0d411f920fc6e93c1b27bf3a34085ddd4dbfad84",
+    "instanceLiveUntilLedger": 8405821,
+    "codeLiveUntilLedger": 8405821
+  },
+  "shapes": {
+    "contractId": "CBOTCD2HRUCLIELWB2ZO7YX32LHIUAPVFRG6WEON3YVQ4MKPC4SHGWSU",
+    "wasmHash": "f5d62335c720d239d6a8ab7cd9112b0998045dd16b290e327df41c6ab38eee75",
+    "uploadTx": "1d60f88645c21f66cc42852bcb0f235d5a369ede5c2edcd3a313daff6d9d2f5e",
+    "createTx": "7e83aa6a51a8a5d1aef2f97af6504deb21366d868410a75ab0741de7b1b9f4e9",
+    "createLedger": 6405823,
+    "createdAt": "2026-12-23T19:06:13.000Z",
+    "extendTtlTx": "ae4def40329fd4d66c17dced692fc95004f001ca01e1dbeeac2d628ca069637f",
+    "instanceLiveUntilLedger": 8405824,
+    "codeLiveUntilLedger": 8405824
+  }
+}
