@@ -61,8 +61,7 @@ function verdictView(answer: Reach, spec: ContractInterface, shown: Shown): HTML
     { class: `verdict ${complete ? "complete" : "cannot"}`, "data-verdict": answer.verdict },
     el("strong", {}, complete ? "Complete. " : "Cannot verify. "),
     complete ? summary : `The list below may be missing paths. Confirmed so far: ${summary}`,
-    !complete &&
-      el("ul", {}, ...answer.problems.map((problem) => el("li", {}, problem.message))),
+    !complete && el("ul", {}, ...answer.problems.map((problem) => el("li", {}, problem.message))),
     ...answer.notes.map((note) => el("p", { class: "note" }, note)),
   );
 }

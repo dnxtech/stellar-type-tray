@@ -12,7 +12,10 @@ import { trayView } from "./tray.js";
 
 const query = new URLSearchParams(location.search);
 const state: State = {
-  current: { status: "reading", contractId: query.get("contract") ?? DEPLOYMENT.teaching.contractId },
+  current: {
+    status: "reading",
+    contractId: query.get("contract") ?? DEPLOYMENT.teaching.contractId,
+  },
   selected: query.get("type"),
   experiment: null,
   filter: "",
@@ -74,8 +77,7 @@ function statusText(): [string, string] {
 
 function experimentsView(): HTMLElement[] {
   const isTeaching =
-    state.current.status === "read" &&
-    state.current.contractId === DEPLOYMENT.teaching.contractId;
+    state.current.status === "read" && state.current.contractId === DEPLOYMENT.teaching.contractId;
   byId("local-test").hidden = !isTeaching;
   if (!isTeaching) return [];
   return [{ id: null, label: "As published" }, ...EXPERIMENTS].map((item) =>

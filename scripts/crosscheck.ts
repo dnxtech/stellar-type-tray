@@ -18,7 +18,11 @@ import { reach } from "../src/spec/reach.js";
 type Json = string | { [key: string]: unknown };
 
 interface CliEntry {
-  function_v0?: { name: string; inputs: { name: string; type_: Json; type: Json }[]; outputs: Json[] };
+  function_v0?: {
+    name: string;
+    inputs: { name: string; type_: Json; type: Json }[];
+    outputs: Json[];
+  };
   [kind: string]: unknown;
 }
 
@@ -55,7 +59,7 @@ function otherAnswer(entries: CliEntry[]) {
   }
   const reaching = (target: string): string[] => {
     const set = new Set([target]);
-    for (let grew = true; grew; ) {
+    for (let grew = true; grew;) {
       grew = false;
       for (const [name, used] of types) {
         if (!set.has(name) && used.some((other) => set.has(other))) {

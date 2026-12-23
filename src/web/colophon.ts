@@ -36,10 +36,7 @@ export function colophonView(read: LiveRead, check: CreationCheck | null): HTMLE
   return el(
     "dl",
     {},
-    ...row(
-      "Contract",
-      link(read.contractId, `${TESTNET.explorerUrl}/contract/${read.contractId}`),
-    ),
+    ...row("Contract", link(read.contractId, `${TESTNET.explorerUrl}/contract/${read.contractId}`)),
     ...row("Executable now (SHA-256 of the Wasm read)", read.wasmHash),
     ...row("Read at", `ledger ${read.ledger}, `, el("span", { id: "age" }, `${age} s ago`)),
     ...row(

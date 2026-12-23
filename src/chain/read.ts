@@ -15,12 +15,7 @@ export const STALE_AFTER_MS = 120_000;
 const TIMEOUT_MS = 15_000;
 
 export type ReadFailure =
-  | "invalid_id"
-  | "network"
-  | "not_found"
-  | "archived"
-  | "unsupported"
-  | "integrity";
+  "invalid_id" | "network" | "not_found" | "archived" | "unsupported" | "integrity";
 
 /** Why nothing about this contract can be shown as live. */
 export class ReadError extends Error {
@@ -111,7 +106,10 @@ export async function readContract(
   options: ReadOptions = {},
 ): Promise<LiveRead> {
   if (!StrKey.isValidContract(contractId)) {
-    throw new ReadError("invalid_id", "That is not a contract ID. It starts with C and has 56 characters.");
+    throw new ReadError(
+      "invalid_id",
+      "That is not a contract ID. It starts with C and has 56 characters.",
+    );
   }
   const instance = await ledgerEntry(
     new Contract(contractId).getFootprint(),
@@ -126,7 +124,10 @@ export async function readContract(
     );
   }
   if (executable.type !== "contractExecutableWasm") {
-    throw new ReadError("unsupported", "This contract points to an executable Type Tray cannot follow.");
+    throw new ReadError(
+      "unsupported",
+      "This contract points to an executable Type Tray cannot follow.",
+    );
   }
   const wasmHash = executable.value.toXdrObject();
   const key = LedgerKey.contractCode(new LedgerKeyContractCode({ hash: wasmHash }));
@@ -138,7 +139,10 @@ export async function readContract(
   const wasm = new Uint8Array(entry.contractCode.code);
   const digest = new Uint8Array(await crypto.subtle.digest("SHA-256", wasm));
   if (hex(digest) !== hex(new Uint8Array(wasmHash))) {
-    throw new ReadError("integrity", "The code returned does not match the hash the contract names.");
+    throw new ReadError(
+      "integrity",
+      "The code returned does not match the hash the contract names.",
+    );
   }
   let spec: ContractInterface;
   try {

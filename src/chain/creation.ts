@@ -55,7 +55,10 @@ export async function checkCreation(
     if (!response.ok) throw new Error(`HTTP ${response.status}`);
     tx = await response.json();
   } catch (error) {
-    return { status: "unavailable", reason: `Horizon could not be read (${(error as Error).message}).` };
+    return {
+      status: "unavailable",
+      reason: `Horizon could not be read (${(error as Error).message}).`,
+    };
   }
   if (!tx.successful) return { status: "mismatch", reason: "The transaction did not succeed." };
   const envelope = TransactionEnvelope.fromXdr(tx.envelope_xdr, "base64");

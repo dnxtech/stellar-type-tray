@@ -1,9 +1,5 @@
 import { ScSpecEntry, decodeStream } from "@stellar/stellar-sdk/xdr";
-import type {
-  ScSpecTypeDef,
-  ScSpecUdtUnionCaseV0,
-  XdrString,
-} from "@stellar/stellar-sdk/xdr";
+import type { ScSpecTypeDef, ScSpecUdtUnionCaseV0, XdrString } from "@stellar/stellar-sdk/xdr";
 import type { ContractInterface, Definition, Member, TypeRef } from "./model.js";
 
 export const SPEC_SECTION = "contractspecv0";
@@ -25,7 +21,9 @@ export async function interfaceFromWasm(wasm: Uint8Array): Promise<ContractInter
   if (sections.length === 0) {
     throw new UnreadableInterface(`The Wasm publishes no ${SPEC_SECTION} section.`);
   }
-  return interfaceFromEntries(sections.flatMap((section) => decodeEntries(new Uint8Array(section))));
+  return interfaceFromEntries(
+    sections.flatMap((section) => decodeEntries(new Uint8Array(section))),
+  );
 }
 
 function decodeEntries(bytes: Uint8Array): ScSpecEntry[] {

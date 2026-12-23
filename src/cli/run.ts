@@ -137,7 +137,13 @@ export async function run(args: string[], io: Output): Promise<number> {
     const code = error instanceof ReadError ? error.reason : "unsupported";
     if (values.json) {
       const problems = [{ code, message: error.message }];
-      io.out(JSON.stringify({ tool: "type-tray", verdict: "cannot_verify", complete: false, problems }, null, 2));
+      io.out(
+        JSON.stringify(
+          { tool: "type-tray", verdict: "cannot_verify", complete: false, problems },
+          null,
+          2,
+        ),
+      );
     } else {
       io.out(`CANNOT VERIFY: ${error.message}`);
     }
