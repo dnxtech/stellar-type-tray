@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; connect-src https://soroban-testnet.stellar.org https://horizon-testnet.stellar.org; img-src 'self' data:; base-uri 'none'"
+    />
+    <title>Type Tray — where does a type appear in a Stellar contract?</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header>
+      <div class="masthead">
+        <h1>Type Tray</h1>
+        <p>Pick a type. See every input and result that carries it.</p>
+      </div>
+      <p id="status" role="status" aria-live="polite">Reading Testnet…</p>
+    </header>
+    <form id="source">
+      <label for="contract-id">Testnet contract ID</label>
+      <input id="contract-id" spellcheck="false" autocomplete="off" />
+      <button type="submit">Read live</button>
+      <span class="examples">
+        <button type="button" id="example-teaching">Teaching contract</button>
+        <button type="button" id="example-shapes">Every type shape</button>
+      </span>
+    </form>
+    <main>
+      <section class="case" aria-labelledby="tray-title">
+        <h2 id="tray-title">Declared types</h2>
+        <input id="filter" type="search" placeholder="Filter types" aria-label="Filter types" />
+        <div id="tray"></div>
+      </section>
+      <section class="bed" aria-labelledby="forme-title">
+        <div class="bed-head">
+          <h2 id="forme-title">Functions</h2>
+          <button type="button" id="export" disabled>Export JSON</button>
+        </div>
+        <div id="local-test" class="local-test" hidden>
+          <p>
+            <strong>Local test.</strong> Edits a copy of the teaching interface in this page. It is not
+            Testnet evidence.
+          </p>
+          <div id="experiments" class="experiments"></div>
+        </div>
+        <div id="forme"></div>
+      </section>
+    </main>
+    <footer>
+      <h2>Evidence</h2>
+      <div id="colophon"></div>
+      <p class="limits">
+        Shows declared public types only: not what the code does, not events, and not values passed
+        as untyped <code>val</code>.
+      </p>
+    </footer>
+    <script type="module" src="main.js"></script>
+  </body>
+</html>

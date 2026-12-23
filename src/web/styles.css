@@ -1,0 +1,370 @@
+/* A printer's type case on a composing stone: slate, walnut, ivory and brass. */
+:root {
+  --stone: #15191c;
+  --stone-light: #20262a;
+  --walnut: #3b2b20;
+  --walnut-edge: #5a4332;
+  --ivory: #efe7d3;
+  --ivory-dim: #b9b09c;
+  --ink: #1b1712;
+  --brass: #e2aa3e;
+  --verdigris: #58b79b;
+  --rust: #e0785a;
+  --serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+  --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  color-scheme: dark;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0 auto;
+  max-width: 1240px;
+  padding: 24px;
+  background: var(--stone);
+  color: var(--ivory);
+  font: 15px/1.5 var(--serif);
+}
+
+h1 {
+  margin: 0;
+  font-size: 40px;
+  letter-spacing: 0.04em;
+  font-variant: small-caps;
+}
+
+h2 {
+  margin: 0 0 12px;
+  color: var(--brass);
+  font-size: 17px;
+  letter-spacing: 0.08em;
+  font-variant: small-caps;
+}
+
+header,
+.bed-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.masthead p {
+  margin: 0;
+  color: var(--ivory-dim);
+}
+
+#status {
+  margin: 0;
+  padding: 4px 14px;
+  border: 1px solid currentColor;
+  border-radius: 999px;
+  font: 13px var(--mono);
+}
+
+#status[data-state="live"] {
+  color: var(--verdigris);
+}
+
+#status[data-state="failed"],
+#status[data-state="stale"] {
+  color: var(--rust);
+}
+
+#status[data-state="local"] {
+  color: var(--brass);
+}
+
+form {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin: 20px 0;
+  padding: 14px 0;
+  border-block: 3px double var(--walnut-edge);
+}
+
+input,
+button {
+  border: 1px solid var(--walnut-edge);
+  border-radius: 3px;
+  padding: 7px 12px;
+  background: var(--stone-light);
+  color: var(--ivory);
+  font: inherit;
+}
+
+#contract-id {
+  flex: 1 1 420px;
+  min-width: 0;
+  font: 13px var(--mono);
+}
+
+button {
+  cursor: pointer;
+}
+
+button:hover:not(:disabled) {
+  border-color: var(--brass);
+}
+
+button:disabled {
+  cursor: default;
+  opacity: 0.45;
+}
+
+:focus-visible {
+  outline: 2px solid var(--brass);
+  outline-offset: 2px;
+}
+
+main {
+  display: grid;
+  grid-template-columns: minmax(260px, 340px) minmax(0, 1fr);
+  gap: 24px;
+  align-items: start;
+}
+
+.case {
+  padding: 16px;
+  border: 8px solid var(--walnut);
+  border-radius: 4px;
+  background: #241a13;
+  box-shadow: 0 0 0 1px var(--walnut-edge);
+}
+
+#filter {
+  width: 100%;
+  margin-bottom: 10px;
+}
+
+.compartments {
+  display: grid;
+  gap: 4px;
+  max-height: 68vh;
+  overflow: auto;
+  margin: 0;
+  padding: 4px;
+  list-style: none;
+  background: var(--walnut-edge);
+}
+
+.compartments li {
+  padding: 5px;
+  background: var(--walnut);
+}
+
+/* Each type is a piece of metal type sitting in its compartment. */
+.sort {
+  display: grid;
+  width: 100%;
+  border: 0;
+  text-align: left;
+  background: var(--ivory);
+  color: var(--ink);
+  box-shadow:
+    inset 0 -3px 0 #c9bfa5,
+    0 2px 4px #0007;
+  overflow-wrap: anywhere;
+}
+
+.sort[aria-pressed="true"] {
+  background: var(--brass);
+  box-shadow:
+    inset 0 -3px 0 #a9781f,
+    0 0 0 2px var(--ivory);
+}
+
+.sort-name {
+  font: 600 16px var(--mono);
+}
+
+.sort-kind {
+  font-variant: small-caps;
+  letter-spacing: 0.05em;
+}
+
+.sort-outline {
+  color: #5c5445;
+  font: 11px var(--mono);
+}
+
+.verdict,
+.prompt,
+.local-test {
+  margin: 0 0 14px;
+  padding: 12px 16px;
+  border-left: 4px solid var(--ivory-dim);
+  background: var(--stone-light);
+}
+
+.verdict.complete {
+  border-color: var(--verdigris);
+}
+
+.verdict.cannot,
+.verdict.stale {
+  border-color: var(--rust);
+}
+
+.verdict.cannot strong,
+.verdict.stale strong {
+  color: var(--rust);
+}
+
+.verdict .note {
+  margin: 6px 0 0;
+  color: var(--ivory-dim);
+  font-size: 13px;
+}
+
+/* Hazard edging marks everything that comes from the local test. */
+.local-test {
+  border: 1px dashed var(--brass);
+}
+
+.local-test p {
+  margin: 0 0 8px;
+}
+
+.experiments {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.experiments [aria-pressed="true"] {
+  border-color: var(--brass);
+  color: var(--brass);
+}
+
+body[data-state="local"] #forme {
+  border: 2px dashed var(--brass);
+  padding: 10px;
+}
+
+.function {
+  margin-bottom: 10px;
+  padding: 12px 16px;
+  border: 1px solid #333c42;
+  border-radius: 3px;
+}
+
+.function.lit {
+  border-color: var(--brass);
+  background: #e2aa3e12;
+}
+
+.signature {
+  font: 13px var(--mono);
+  overflow-wrap: anywhere;
+}
+
+.function:not(.lit) .signature {
+  color: var(--ivory-dim);
+}
+
+.dark-note {
+  margin: 4px 0 0;
+  color: #85909a;
+  font-size: 13px;
+}
+
+.paths {
+  margin: 10px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.path {
+  margin-top: 8px;
+}
+
+.direction {
+  display: inline-block;
+  width: 4.5em;
+  color: var(--ivory-dim);
+  font-variant: small-caps;
+}
+
+.slug {
+  display: inline-block;
+  margin: 2px 0;
+  padding: 2px 9px;
+  border-radius: 2px;
+  background: var(--brass);
+  color: var(--ink);
+  font: 600 13px var(--mono);
+  box-shadow: inset 0 -2px 0 #a9781f;
+}
+
+.slug-function {
+  background: var(--ivory);
+  box-shadow: inset 0 -2px 0 #c9bfa5;
+}
+
+.joint {
+  color: var(--brass);
+}
+
+.arrives {
+  color: var(--brass);
+  font: 13px var(--mono);
+}
+
+.recursion {
+  display: block;
+  margin-left: 4.5em;
+  color: var(--ivory-dim);
+}
+
+footer {
+  margin-top: 28px;
+  padding-top: 16px;
+  border-top: 3px double var(--walnut-edge);
+}
+
+dl {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  gap: 6px 18px;
+  margin: 0;
+}
+
+dt {
+  color: var(--ivory-dim);
+}
+
+dd {
+  margin: 0;
+  font: 13px var(--mono);
+  overflow-wrap: anywhere;
+}
+
+a {
+  color: var(--verdigris);
+}
+
+.empty,
+.limits {
+  color: var(--ivory-dim);
+}
+
+@media (max-width: 760px) {
+  body {
+    padding: 14px;
+  }
+
+  main,
+  dl {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .compartments {
+    max-height: 40vh;
+  }
+}
