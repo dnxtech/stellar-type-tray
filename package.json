@@ -1,0 +1,35 @@
+{
+  "name": "stellar-type-tray",
+  "version": "1.0.0",
+  "description": "Find every input and result in a Stellar contract's published interface that carries a chosen type.",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "bin": {
+    "type-tray": "bin/type-tray.js"
+  },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "start": "npm run build && node scripts/serve.mjs",
+    "typecheck": "tsc --noEmit",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "test": "npm run build && node --test \"dist/test/*.test.js\"",
+    "test:browser": "npm run build && node --test \"dist/test/browser/*.test.js\"",
+    "test:live": "npm run build && node --test \"dist/test/live/*.test.js\"",
+    "deploy:testnet": "npm run build && node dist/scripts/deploy.js"
+  },
+  "dependencies": {
+    "@stellar/stellar-sdk": "^17.5.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.8",
+    "esbuild": "^0.28.2",
+    "playwright-core": "^1.66.1",
+    "prettier": "^3.10.3",
+    "typescript": "^5.9.3"
+  }
+}
