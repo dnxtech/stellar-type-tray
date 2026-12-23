@@ -1,4 +1,6 @@
-**Demo video:** _URL to be added_
+**[▶ Watch the demo (2:07, narrated)](docs/demo.mp4)**
+
+[![Screenshot from the demo video](docs/demo.jpg)](docs/demo.mp4)
 
 # Type Tray
 
