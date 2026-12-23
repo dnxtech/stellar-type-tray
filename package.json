@@ -20,7 +20,8 @@
     "test": "npm run build && node --test \"dist/test/*.test.js\"",
     "test:browser": "npm run build && node --test \"dist/test/browser/*.test.js\"",
     "test:live": "npm run build && node --test \"dist/test/live/*.test.js\"",
-    "deploy:testnet": "npm run build && node dist/scripts/deploy.js"
+    "deploy:testnet": "npm run build && node dist/scripts/deploy.js",
+    "crosscheck": "npm run build && node dist/scripts/crosscheck.js"
   },
   "dependencies": {
     "@stellar/stellar-sdk": "^17.5.0"

@@ -32,6 +32,7 @@ await build({
   entryPoints: [
     "src/cli/cli.ts",
     "scripts/deploy.ts",
+    "scripts/crosscheck.ts",
     ...(await sources("test")),
     ...(await sources("test/browser")),
     ...(await sources("test/live")),
